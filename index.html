@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Search</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#202124] text-white font-sans overflow-hidden">
+    <div class="fixed inset-0 flex z-50">
+        <div onclick="roll(false)" class="w-1/2 h-full opacity-0">Kecil</div>
+        <div onclick="roll(true)" class="w-1/2 h-full opacity-0">Besar</div>
+    </div>
+
+    <div class="flex flex-col items-center justify-center min-h-screen">
+        <div class="w-full max-w-xs text-center relative">
+            <div class="grid grid-cols-3 gap-2 mb-4" id="diceContainer">
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">5</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">2</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">3</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">3</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">6</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">3</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">3</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">3</div>
+                <div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded shadow-sm">1</div>
+            </div>
+
+            <div class="bg-[#171717] p-4 rounded-lg mb-6 flex justify-between items-center border border-gray-700">
+                <span class="text-xl text-gray-400">Total</span>
+                <span id="totalDisplay" class="text-5xl font-bold">29</span>
+            </div>
+
+            <div class="bg-[#1a73e8] px-10 py-2 rounded-md font-medium inline-block">Lempar</div>
+        </div>
+    </div>
+
+    <script>
+        function roll(isBig) {
+            const container = document.getElementById('diceContainer');
+            const totalDisplay = document.getElementById('totalDisplay');
+            let total = 0;
+            container.innerHTML = '';
+
+            for (let i = 0; i < 9; i++) {
+                // RAHASIA: Kanan (Big) target total >32, Kiri (Small) target total <31
+                let n;
+                if (isBig) {
+                    n = Math.floor(Math.random() * 3) + 4; // Angka 4, 5, 6
+                } else {
+                    n = Math.floor(Math.random() * 3) + 1; // Angka 1, 2, 3
+                }
+                total += n;
+                container.innerHTML += `<div class="bg-[#2fb4cc] aspect-square flex items-center justify-center text-4xl font-bold rounded">${n}</div>`;
+            }
+            totalDisplay.innerText = total;
+        }
+    </script>
+</body>
+</html>
